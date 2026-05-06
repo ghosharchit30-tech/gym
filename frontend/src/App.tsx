@@ -22,6 +22,7 @@ function App() {
               <Route path="/shop" element={<HomePage />} />
               <Route path="/cart" element={<CartPage />} />
               <Route path="/auth" element={<AuthPage />} />
+              <Route path="/register" element={<AuthPage />} />
               <Route
                 path="/dashboard"
                 element={

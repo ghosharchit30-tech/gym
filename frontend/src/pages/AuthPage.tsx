@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 
@@ -11,6 +11,14 @@ const AuthPage = () => {
   const { login, register } = useAuth();
   const { notify } = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    const query = new URLSearchParams(location.search);
+    const registerMode = location.pathname === "/register" || query.get("mode") === "register";
+    setIsRegister(registerMode);
+    setError("");
+  }, [location.pathname, location.search]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,7 +52,10 @@ const AuthPage = () => {
         {error && <p className="text-sm text-red-500">{error}</p>}
         <button className="w-full rounded bg-blue-600 py-2 text-white">{isRegister ? "Register" : "Login"}</button>
       </form>
-      <button onClick={() => setIsRegister((p) => !p)} className="mt-3 text-sm text-blue-600">
+      <button
+        onClick={() => navigate(isRegister ? "/auth" : "/register")}
+        className="mt-3 text-sm text-blue-600"
+      >
         {isRegister ? "Already have an account?" : "Need an account?"}
       </button>
     </div>

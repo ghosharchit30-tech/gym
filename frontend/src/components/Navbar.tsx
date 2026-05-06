@@ -36,7 +36,10 @@ const Navbar = () => {
             <button onClick={logout} className="rounded border px-3 py-2 text-sm dark:border-slate-600">Logout</button>
           </>
         ) : (
-          <Link to="/auth" className="rounded bg-emerald-600 px-3 py-2 text-sm text-white">Login</Link>
+          <>
+            <Link to="/auth" className="rounded border border-emerald-600 px-3 py-2 text-sm text-emerald-600 dark:border-emerald-500 dark:text-emerald-400">Login</Link>
+            <Link to="/register" className="rounded bg-emerald-600 px-3 py-2 text-sm text-white">Create Account</Link>
+          </>
         )}
       </div>
     </nav>
